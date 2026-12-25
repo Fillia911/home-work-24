@@ -1,0 +1,127 @@
+:root {
+  --bg: hsl(221, 37%, 10%);
+  --white: hsl(0, 0%, 100%);
+  --gray: hsl(0, 0%, 60%);
+  --purple: hsl(260, 60%, 50%);
+  --green: hsl(173, 65%, 50%);
+  --yellow: hsl(45, 85%, 60%);
+  --red: hsl(0, 85%, 60%);
+
+  --border-radius: 20px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 30px;
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote {
+  margin: 0 0 15px;
+}
+
+.library {
+  padding-block: 150px;
+}
+
+.container {
+  max-width: 1200px;
+  padding-inline: 20px;
+  margin-inline: auto;
+}
+
+.heading {
+  text-align: center;
+}
+
+.columns {
+  padding: 30px;
+  border: 1px solid var(--purple);
+  border-radius: var(--border-radius);
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+
+  .columns__column {
+    --_col-color: var(--yellow);
+
+    background: hsl(from var(--_col-color) h s l / 0.1);
+    padding: 30px;
+    border: 1px dashed var(--_col-color);
+    border-radius: var(--border-radius);
+
+    &.columns__column--left {
+      position: sticky;
+      top: 30px;
+    }
+
+    &.columns__column--right {
+      --_col-color: var(--red);
+
+      min-height: 500px;
+    }
+  }
+}
+
+.books-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .books-list__item {
+    position: relative;
+    padding-left: 2.5ch;
+
+    &:not(:last-child) {
+      margin-bottom: 20px;
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      background: var(--_col-color);
+      width: 8px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      position: absolute;
+      top: calc(0.5lh - 4px);
+      left: 0;
+    }
+  }
+
+  .books-list__title {
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .books-list__button {
+    --_bg-opacity: 0.1;
+
+    background: hsl(from var(--green) h s l / var(--_bg-opacity));
+    padding: 10px 15px;
+    border: 1px solid var(--green);
+    border-radius: 5px;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      --_bg-opacity: 0.3;
+    }
+  }
+}
