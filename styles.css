@@ -85,7 +85,7 @@ blockquote {
 
   .books-list__item {
     position: relative;
-    padding-left: 2.5ch;
+    padding-left: 20px;
 
     &:not(:last-child) {
       margin-bottom: 20px;
