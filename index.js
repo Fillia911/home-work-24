@@ -76,7 +76,7 @@ const booksMarkup = books
   .map(
     ({ title }) => `
   <li class="books-list__item">
-    <h4 class="books-list__title">${title}</h4>
+    <h2 class="books-list__title">${title}</h2>
     <button class="books-list__button" type="button">View Details</button>
   </li>
 `
