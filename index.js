@@ -69,16 +69,15 @@ rightColumn.classList.add('columns__column', 'columns__column--right');
 
 // books list
 const booksList = document.createElement('ul');
-const LIST_CLASS = 'books-list';
-booksList.classList.add(LIST_CLASS);
+booksList.classList.add('books-list');
 
 // books list markup
 const booksMarkup = books
   .map(
     ({ title }) => `
-  <li class="${LIST_CLASS}__item">
-    <strong class="${LIST_CLASS}__title">${title}</strong>
-    <button class="${LIST_CLASS}__button" type="button">View Details</button>
+  <li class="books-list__item">
+    <h4 class="books-list__title">${title}</h4>
+    <button class="books-list__button" type="button">View Details</button>
   </li>
 `
   )
